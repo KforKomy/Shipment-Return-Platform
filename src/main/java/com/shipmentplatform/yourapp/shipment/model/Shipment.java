@@ -1,5 +1,6 @@
 package com.shipmentplatform.yourapp.shipment.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -61,6 +62,7 @@ public class Shipment {
     private BigDecimal totalCost;
     private String currency;
 
+    @JsonProperty("isConsolidated")
     private boolean isConsolidated;
 
     @Builder.Default

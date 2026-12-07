@@ -49,5 +49,10 @@ public class ParcelItem {
     @Builder.Default
     private BigDecimal declaredValue = BigDecimal.ZERO;
 
-    private boolean hazmat;
+    @Builder.Default
+    private Boolean hazmat = false;
+
+    public boolean isHazmat() {
+        return Boolean.TRUE.equals(hazmat);
+    }
 }
