@@ -11,10 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Composite node in the Composite pattern representing a shipment or
- * consolidated bundle containing nested {@link ShipmentComponent} children.
- */
+// Composite pattern node aggregating child parcels or shipments
 @Getter
 public class ConsolidatedShipment implements ShipmentComponent {
 
@@ -89,10 +86,6 @@ public class ConsolidatedShipment implements ShipmentComponent {
         return true;
     }
 
-    /**
-     * Builds a {@link ConsolidatedShipment} component tree from a {@link Shipment}
-     * and its resolved child shipments.
-     */
     public static ConsolidatedShipment fromShipment(Shipment shipment, List<Shipment> childShipments) {
         String label = shipment.getBundleName() != null && !shipment.getBundleName().isBlank()
                 ? shipment.getBundleName()

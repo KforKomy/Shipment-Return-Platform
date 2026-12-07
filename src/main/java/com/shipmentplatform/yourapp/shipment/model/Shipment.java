@@ -14,9 +14,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * MongoDB document representing either a single shipment or a consolidated master bundle.
- */
 @Data
 @Builder
 @NoArgsConstructor

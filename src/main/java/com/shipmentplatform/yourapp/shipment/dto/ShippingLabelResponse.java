@@ -5,9 +5,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/**
- * Response payload for {@code POST /api/v1/shipments/{shipmentId}/label} (Section 3.5).
- */
 @Data
 @Builder
 @NoArgsConstructor

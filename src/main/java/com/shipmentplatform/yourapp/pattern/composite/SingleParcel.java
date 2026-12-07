@@ -7,9 +7,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
-/**
- * Leaf node in the Composite pattern representing a single {@link ParcelItem}.
- */
+// Composite pattern leaf wrapping an individual parcel
 @Getter
 public class SingleParcel implements ShipmentComponent {
 

@@ -16,9 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Builder for constructing validated single and consolidated {@link Shipment} aggregates.
- */
+// Builder for validated single and consolidated shipments
 public class ShipmentBuilder {
 
     public static final BigDecimal DEFAULT_MAX_CONTAINER_WEIGHT_KG = new BigDecimal("500.00");

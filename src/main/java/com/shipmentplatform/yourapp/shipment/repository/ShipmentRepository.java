@@ -11,9 +11,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * MongoDB repository for {@link Shipment} documents.
- */
 @Repository
 public interface ShipmentRepository extends MongoRepository<Shipment, Long> {
 

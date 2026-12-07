@@ -9,9 +9,6 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * Standard REST API response envelope matching api_specification.md.
- */
 @Data
 @Builder
 @NoArgsConstructor

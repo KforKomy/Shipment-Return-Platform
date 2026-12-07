@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
-/**
- * Generates sequential {@link Long} identifiers backed by the {@code database_sequences} collection.
- */
 @Service
 @RequiredArgsConstructor
 public class SequenceGeneratorService {

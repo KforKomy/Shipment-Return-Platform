@@ -13,9 +13,6 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Request payload for {@code POST /api/v1/shipments} (Section 3.1).
- */
 @Data
 @Builder
 @NoArgsConstructor

@@ -12,10 +12,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * Detailed shipment response including composite tree and itemized cost breakdown
- * for {@code GET /api/v1/shipments/{shipmentId}} (Section 3.4).
- */
 @Data
 @Builder
 @NoArgsConstructor

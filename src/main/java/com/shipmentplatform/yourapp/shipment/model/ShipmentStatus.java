@@ -1,8 +1,5 @@
 package com.shipmentplatform.yourapp.shipment.model;
 
-/**
- * Lifecycle states of a shipment as defined in api_specification.md.
- */
 public enum ShipmentStatus {
     CREATED,
     LABEL_CREATED,

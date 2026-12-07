@@ -31,10 +31,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
 
-/**
- * Application service coordinating shipment creation, consolidation, querying,
- * composite tree inspection, and label generation.
- */
 @Service
 @RequiredArgsConstructor
 public class ShipmentService {

@@ -8,9 +8,6 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 
-/**
- * Standard paginated list wrapper using {@code items} per team convention.
- */
 @Data
 @Builder
 @NoArgsConstructor

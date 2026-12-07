@@ -14,9 +14,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.List;
 
-/**
- * Translates domain and validation exceptions into standard {@link ApiResponse} error envelopes.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

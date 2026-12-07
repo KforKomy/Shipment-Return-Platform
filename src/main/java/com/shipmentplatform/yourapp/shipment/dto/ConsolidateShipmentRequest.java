@@ -10,9 +10,6 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-/**
- * Request payload for {@code POST /api/v1/shipments/consolidate} (Section 3.2).
- */
 @Data
 @Builder
 @NoArgsConstructor

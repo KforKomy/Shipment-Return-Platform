@@ -10,9 +10,6 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/**
- * Summary item returned in {@code GET /api/v1/shipments} (Section 3.3).
- */
 @Data
 @Builder
 @NoArgsConstructor

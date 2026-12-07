@@ -8,10 +8,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Integration port exposing Shipment details and pickup lifecycle hooks
- * to Pickup, Returns, and Claims modules.
- */
+// Cross-module port exposing shipment state and pickup scheduling hooks
 public interface ShipmentGateway {
 
     Optional<ShipmentDetails> findById(Long shipmentId);

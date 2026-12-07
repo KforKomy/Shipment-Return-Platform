@@ -11,9 +11,6 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
-/**
- * Embedded item representing an individual parcel inside a shipment.
- */
 @Data
 @Builder
 @NoArgsConstructor

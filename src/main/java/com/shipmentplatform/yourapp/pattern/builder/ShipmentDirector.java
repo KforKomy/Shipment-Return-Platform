@@ -15,10 +15,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/**
- * Director in the Builder pattern that orchestrates {@link ShipmentBuilder}
- * to construct single and consolidated shipments consistently.
- */
+// Builder director coordinating single and consolidated shipment assembly
 @Component
 @RequiredArgsConstructor
 public class ShipmentDirector {

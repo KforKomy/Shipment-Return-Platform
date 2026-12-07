@@ -14,9 +14,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/**
- * Default {@link ShipmentGateway} implementation backed by {@link ShipmentRepository}.
- */
 @Service
 @RequiredArgsConstructor
 public class ShipmentGatewayImpl implements ShipmentGateway {

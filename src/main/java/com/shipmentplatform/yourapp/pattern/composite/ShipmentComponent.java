@@ -3,11 +3,7 @@ package com.shipmentplatform.yourapp.pattern.composite;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Component interface for the Composite pattern.
- * Uniformly represents both individual parcels ({@link SingleParcel})
- * and nested shipment bundles ({@link ConsolidatedShipment}).
- */
+// Composite pattern component for single parcels and consolidated bundles
 public interface ShipmentComponent {
 
     String getName();

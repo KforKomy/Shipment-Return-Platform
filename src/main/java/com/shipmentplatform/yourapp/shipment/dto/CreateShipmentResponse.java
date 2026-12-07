@@ -9,9 +9,6 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
-/**
- * Response payload for {@code POST /api/v1/shipments} (Section 3.1).
- */
 @Data
 @Builder
 @NoArgsConstructor
