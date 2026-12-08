@@ -2,12 +2,53 @@ spring:
   config:
     import: optional:file:.env[.properties]
   application:
-    name: yourapp
+    name: shipment-return-platform
   mongodb:
     uri: ${MONGODB_URI}
+    database: ${MONGODB_DATABASE:shipment_platform}
+    auto-index-creation: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:false}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:false}
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:shipment-return-platform}
+    audience: ${JWT_AUDIENCE:shipment-return-users}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    apps-script-url: ${MAIL_APPS_SCRIPT_URL:}
+    apps-script-secret: ${MAIL_APPS_SCRIPT_SECRET:}
+    from: ${MAIL_FROM:no-reply@example.com}
+    from-name: ${MAIL_FROM_NAME:No Reply}
+    frontend-reset-url: ${APP_FRONTEND_RESET_URL:http://localhost:3000/reset-password}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+  seed:
+    admin-enabled: ${APP_ADMIN_SEED_ENABLED:false}
+    admin-email: ${APP_ADMIN_SEED_EMAIL:}
+    admin-password: ${APP_ADMIN_SEED_PASSWORD:}
+    admin-name: ${APP_ADMIN_SEED_NAME:System Admin}
