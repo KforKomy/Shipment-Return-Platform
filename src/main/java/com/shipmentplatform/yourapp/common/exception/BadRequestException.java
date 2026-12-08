@@ -1,5 +1,6 @@
 package com.shipmentplatform.yourapp.common.exception;
 
+
 import java.util.List;
 
 public class BadRequestException extends RuntimeException {
@@ -20,3 +21,4 @@ public class BadRequestException extends RuntimeException {
         return errors;
     }
 }
+
