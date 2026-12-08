@@ -1,68 +1,119 @@
 package com.shipmentplatform.yourapp.pattern.builder;
 
-import com.shipmentplatform.yourapp.exception.BadRequestException;
-import com.shipmentplatform.yourapp.model.Address;
-import com.shipmentplatform.yourapp.model.CarrierService;
-import com.shipmentplatform.yourapp.model.Parcel;
-import com.shipmentplatform.yourapp.model.Shipment;
+import com.shipmentplatform.yourapp.common.exception.BadRequestException;
+import com.shipmentplatform.yourapp.pattern.decorator.RateDecoratorService;
+import com.shipmentplatform.yourapp.shipment.model.ParcelItem;
+import com.shipmentplatform.yourapp.shipment.model.Shipment;
+import com.shipmentplatform.yourapp.shipment.model.ShipmentStatus;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
-import java.util.function.Supplier;
-
-/**
- * GoF Builder Pattern (Director): Orchestrates ShipmentBuilder steps for
- * single shipments (POST /shipments) and consolidated shipments (POST /shipments/consolidate).
- */
+import java.util.Set;
+import java.util.stream.Collectors;
+import com.shipmentplatform.yourapp.common.sequence.SequenceGeneratorService;
+// Builder director coordinating single and consolidated shipment assembly
 @Component
+@RequiredArgsConstructor
 public class ShipmentDirector {
 
-    private final Supplier<ShipmentBuilder> builderFactory;
+    private static final BigDecimal BUNDLE_DISCOUNT_MULTIPLIER = new BigDecimal("0.90");
 
-    public ShipmentDirector() {
-        this(StandardShipmentBuilder::new);
-    }
-
-    public ShipmentDirector(Supplier<ShipmentBuilder> builderFactory) {
-        this.builderFactory = builderFactory;
-    }
+    private final SequenceGeneratorService sequenceGeneratorService;
+    private final RateDecoratorService rateDecoratorService;
 
     public Shipment constructSingleShipment(
-            String userId,
-            Address senderAddress,
-            Address recipientAddress,
-            CarrierService carrierService,
-            Parcel parcel
+            String quoteId,
+            Long merchantId,
+            String createdBy,
+            Long senderAddressId,
+            Long recipientAddressId,
+            String carrierCode,
+            String serviceCode,
+            List<String> optionalServices,
+            List<ParcelItem> parcels,
+            BigDecimal baseCost,
+            BigDecimal weightAndDistanceCost,
+            String currency
     ) {
-        return builderFactory.get()
-                .reset(userId)
-                .withSenderAddress(senderAddress)
-                .withRecipientAddress(recipientAddress)
-                .withCarrierService(carrierService)
-                .addParcel(parcel)
+        long id = sequenceGeneratorService.generateSequence(Shipment.SEQUENCE_NAME);
+
+        return new ShipmentBuilder()
+                .shipmentId(id)
+                .quoteId(quoteId)
+                .merchantId(merchantId)
+                .createdBy(createdBy)
+                .senderAddressId(senderAddressId)
+                .recipientAddressId(recipientAddressId)
+                .carrierCode(carrierCode)
+                .serviceCode(serviceCode)
+                .status(ShipmentStatus.LABEL_CREATED)
+                .optionalServices(optionalServices)
+                .parcels(parcels)
                 .consolidated(false)
-                .calculateTotals()
+                .pricing(baseCost, weightAndDistanceCost, currency, rateDecoratorService)
                 .build();
     }
 
     public Shipment constructConsolidatedShipment(
-            String userId,
-            Address senderAddress,
-            Address recipientAddress,
-            CarrierService carrierService,
-            List<Parcel> parcels
+            String bundleName,
+            Long merchantId,
+            String createdBy,
+            Long senderAddressId,
+            Long destinationHubAddressId,
+            String carrierCode,
+            String serviceCode,
+            List<Long> requestedChildIds,
+            List<Shipment> resolvedChildShipments,
+            List<String> optionalServices,
+            BigDecimal maxContainerWeightKg,
+            String currency
     ) {
-        if (parcels == null || parcels.size() < 2) {
-            throw new BadRequestException("Consolidated shipment requires at least 2 parcels");
+        if (requestedChildIds == null || requestedChildIds.isEmpty()) {
+            throw new BadRequestException("childShipmentIds must not be empty");
         }
-        return builderFactory.get()
-                .reset(userId)
-                .withSenderAddress(senderAddress)
-                .withRecipientAddress(recipientAddress)
-                .withCarrierService(carrierService)
-                .addParcels(parcels)
+
+        Set<Long> resolvedIds = resolvedChildShipments.stream()
+                .map(Shipment::getShipmentId)
+                .collect(Collectors.toSet());
+        List<Long> missingIds = requestedChildIds.stream()
+                .filter(id -> !resolvedIds.contains(id))
+                .toList();
+        if (!missingIds.isEmpty()) {
+            throw new BadRequestException("Child shipment(s) not found: " + missingIds);
+        }
+
+        BigDecimal combinedBase = resolvedChildShipments.stream()
+                .map(s -> s.getBaseCost() != null ? s.getBaseCost() : BigDecimal.ZERO)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .multiply(BUNDLE_DISCOUNT_MULTIPLIER)
+                .setScale(2, RoundingMode.HALF_UP);
+
+        BigDecimal combinedWeightCost = resolvedChildShipments.stream()
+                .map(s -> s.getWeightAndDistanceCost() != null ? s.getWeightAndDistanceCost() : BigDecimal.ZERO)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .multiply(BUNDLE_DISCOUNT_MULTIPLIER)
+                .setScale(2, RoundingMode.HALF_UP);
+
+        long id = sequenceGeneratorService.generateSequence(Shipment.SEQUENCE_NAME);
+
+        return new ShipmentBuilder()
+                .shipmentId(id)
+                .bundleName(bundleName)
+                .merchantId(merchantId)
+                .createdBy(createdBy)
+                .senderAddressId(senderAddressId)
+                .destinationHubAddressId(destinationHubAddressId)
+                .carrierCode(carrierCode)
+                .serviceCode(serviceCode)
+                .status(ShipmentStatus.LABEL_CREATED)
+                .optionalServices(optionalServices)
+                .childShipments(resolvedChildShipments)
                 .consolidated(true)
-                .calculateTotals()
+                .maxContainerWeightKg(maxContainerWeightKg)
+                .pricing(combinedBase, combinedWeightCost, currency, rateDecoratorService)
                 .build();
     }
 }

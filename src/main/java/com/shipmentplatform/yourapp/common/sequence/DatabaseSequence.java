@@ -1,21 +1,13 @@
-package com.shipmentplatform.yourapp.model;
+package com.shipmentplatform.yourapp.common.sequence;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Data
 @Document(collection = "counters")
 public class DatabaseSequence {
-
     @Id
     private String id;
-
     private long seq;
 }
