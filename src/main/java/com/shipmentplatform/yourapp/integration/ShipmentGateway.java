@@ -24,6 +24,7 @@ public interface ShipmentGateway {
     record ShipmentDetails(
             Long shipmentId,
             String trackingNumber,
+            Long merchantId,
             String carrierCode,
             String serviceCode,
             ShipmentStatus status,

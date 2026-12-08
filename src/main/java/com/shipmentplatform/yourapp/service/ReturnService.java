@@ -2,6 +2,7 @@ package com.shipmentplatform.yourapp.service;
 
 import com.shipmentplatform.yourapp.common.dto.PagedResponse;
 import com.shipmentplatform.yourapp.common.exception.ConflictException;
+import com.shipmentplatform.yourapp.common.exception.ResourceNotFoundException;
 import com.shipmentplatform.yourapp.common.sequence.SequenceGeneratorService;
 import com.shipmentplatform.yourapp.dto.request.CreateReturnRequest;
 import com.shipmentplatform.yourapp.dto.response.ReturnResponse;
@@ -39,7 +40,10 @@ public class ReturnService {
                     "An approved return already exists for shipment " + request.getOriginalShipmentId());
         }
 
-        ShipmentInfo shipment = shipmentGateway.getShipmentById(request.getOriginalShipmentId());
+        ShipmentGateway.ShipmentDetails details = shipmentGateway.findById(request.getOriginalShipmentId())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Shipment not found with id: " + request.getOriginalShipmentId()));
+        ShipmentInfo shipment = ShipmentInfo.from(details);
 
         EligibilityContext context = EligibilityContext.builder()
                 .operationType(EligibilityContext.OperationType.RETURN)

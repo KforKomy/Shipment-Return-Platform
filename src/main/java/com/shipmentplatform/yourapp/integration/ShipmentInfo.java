@@ -26,4 +26,19 @@ public class ShipmentInfo {
     private boolean containsHazmat;
     private BigDecimal totalDeclaredValue;
     private List<Long> itemIds;
+
+    public static ShipmentInfo from(ShipmentGateway.ShipmentDetails details) {
+        return ShipmentInfo.builder()
+                .shipmentId(details.shipmentId())
+                .trackingNumber(details.trackingNumber())
+                .merchantId(details.merchantId())
+                .carrierCode(details.carrierCode())
+                .status(details.status() != null ? details.status().name() : null)
+                .totalWeightKg(details.totalWeightKg() != null ? details.totalWeightKg().doubleValue() : 0.0)
+                .deliveredAt(details.deliveredAt())
+                .optionalServices(details.optionalServices())
+                .containsHazmat(details.containsHazmat())
+                .totalDeclaredValue(details.totalDeclaredValue())
+                .build();
+    }
 }

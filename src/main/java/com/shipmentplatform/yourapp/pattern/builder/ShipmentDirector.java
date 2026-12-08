@@ -1,6 +1,5 @@
 package com.shipmentplatform.yourapp.pattern.builder;
 
-import com.shipmentplatform.yourapp.common.SequenceGeneratorService;
 import com.shipmentplatform.yourapp.common.exception.BadRequestException;
 import com.shipmentplatform.yourapp.pattern.decorator.RateDecoratorService;
 import com.shipmentplatform.yourapp.shipment.model.ParcelItem;
@@ -14,7 +13,7 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
+import com.shipmentplatform.yourapp.common.sequence.SequenceGeneratorService;
 // Builder director coordinating single and consolidated shipment assembly
 @Component
 @RequiredArgsConstructor

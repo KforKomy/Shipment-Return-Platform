@@ -1,6 +1,5 @@
 package com.shipmentplatform.yourapp.pattern.builder;
 
-import com.shipmentplatform.yourapp.common.SequenceGeneratorService;
 import com.shipmentplatform.yourapp.common.exception.BadRequestException;
 import com.shipmentplatform.yourapp.pattern.decorator.RateDecoratorService;
 import com.shipmentplatform.yourapp.shipment.model.ParcelItem;

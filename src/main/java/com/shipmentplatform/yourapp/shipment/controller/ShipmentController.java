@@ -1,7 +1,7 @@
 package com.shipmentplatform.yourapp.shipment.controller;
 
-import com.shipmentplatform.yourapp.common.ApiResponse;
 import com.shipmentplatform.yourapp.common.PagedResponse;
+import com.shipmentplatform.yourapp.common.dto.ApiResponse;
 import com.shipmentplatform.yourapp.shipment.dto.ConsolidateShipmentRequest;
 import com.shipmentplatform.yourapp.shipment.dto.ConsolidateShipmentResponse;
 import com.shipmentplatform.yourapp.shipment.dto.CreateShipmentRequest;

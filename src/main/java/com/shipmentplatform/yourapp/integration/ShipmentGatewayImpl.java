@@ -89,6 +89,7 @@ public class ShipmentGatewayImpl implements ShipmentGateway {
         return new ShipmentDetails(
                 shipment.getShipmentId(),
                 shipment.getTrackingNumber(),
+                shipment.getMerchantId(),
                 shipment.getCarrierCode(),
                 shipment.getServiceCode(),
                 shipment.getStatus(),

@@ -23,6 +23,10 @@ public class ApiResponse<T> {
     private List<String> errors;
     private Instant timestamp;
 
+    public static <T> ApiResponse<T> ok(T data) {
+        return ok("Operation completed successfully", data);
+    }
+
     public static <T> ApiResponse<T> ok(String message, T data) {
         return ApiResponse.<T>builder()
                 .success(true)
@@ -31,6 +35,10 @@ public class ApiResponse<T> {
                 .data(data)
                 .timestamp(Instant.now())
                 .build();
+    }
+
+    public static <T> ApiResponse<T> created(T data) {
+        return created("Resource created successfully", data);
     }
 
     public static <T> ApiResponse<T> created(String message, T data) {
@@ -43,8 +51,8 @@ public class ApiResponse<T> {
                 .build();
     }
 
-    public static ApiResponse<Void> error(int statusCode, String message, List<String> errors) {
-        return ApiResponse.<Void>builder()
+    public static <T> ApiResponse<T> error(int statusCode, String message, List<String> errors) {
+        return ApiResponse.<T>builder()
                 .success(false)
                 .statusCode(statusCode)
                 .message(message)

@@ -37,7 +37,10 @@ public class ClaimService {
     private final EligibilityChainFactory chainFactory;
 
     public ClaimResponse submitClaim(CreateClaimRequest request, Long userId) {
-        ShipmentInfo shipment = shipmentGateway.getShipmentById(request.getShipmentId());
+        ShipmentGateway.ShipmentDetails details = shipmentGateway.findById(request.getShipmentId())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Shipment not found with id: " + request.getShipmentId()));
+        ShipmentInfo shipment = ShipmentInfo.from(details);
 
         EligibilityContext context = EligibilityContext.builder()
                 .operationType(EligibilityContext.OperationType.CLAIM)

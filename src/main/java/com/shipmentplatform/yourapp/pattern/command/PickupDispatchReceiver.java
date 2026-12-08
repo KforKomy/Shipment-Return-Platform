@@ -7,7 +7,6 @@ import com.shipmentplatform.yourapp.integration.AddressGateway;
 import com.shipmentplatform.yourapp.integration.AddressInfo;
 import com.shipmentplatform.yourapp.integration.CarrierPickupRuleGateway;
 import com.shipmentplatform.yourapp.integration.ShipmentGateway;
-import com.shipmentplatform.yourapp.integration.ShipmentInfo;
 import com.shipmentplatform.yourapp.model.Pickup;
 import com.shipmentplatform.yourapp.model.enums.PickupStatus;
 import com.shipmentplatform.yourapp.repository.PickupRepository;
@@ -39,20 +38,20 @@ public class PickupDispatchReceiver {
         validateTimeWindow(start, end);
 
         AddressInfo warehouse = addressGateway.getAddressById(warehouseAddressId);
-        List<ShipmentInfo> shipments = shipmentGateway.getShipmentsByIds(shipmentIds);
+        List<ShipmentGateway.ShipmentDetails> shipments = shipmentGateway.findAllByIds(shipmentIds);
 
         if (shipments.size() != shipmentIds.size()) {
             throw new BadRequestException("One or more shipmentIds could not be found");
         }
 
         boolean carrierMismatch = shipments.stream()
-                .anyMatch(s -> s.getCarrierCode() != null && !s.getCarrierCode().equalsIgnoreCase(carrierCode));
+                .anyMatch(s -> s.carrierCode() != null && !s.carrierCode().equalsIgnoreCase(carrierCode));
         if (carrierMismatch) {
             throw new BadRequestException("All shipments in a pickup must belong to carrier: " + carrierCode);
         }
 
         double totalBatchWeightKg = shipments.stream()
-                .mapToDouble(ShipmentInfo::getTotalWeightKg)
+                .mapToDouble(s -> s.totalWeightKg() != null ? s.totalWeightKg().doubleValue() : 0.0)
                 .sum();
 
         carrierPickupRuleGateway.validatePickupConstraints(carrierCode, warehouse, totalBatchWeightKg);
@@ -104,7 +103,7 @@ public class PickupDispatchReceiver {
         pickup.setUpdatedAt(Instant.now());
 
         Pickup saved = pickupRepository.save(pickup);
-        shipmentGateway.releaseFromPickup(pickup.getShipmentIds());
+        shipmentGateway.releasePickupScheduled(pickup.getShipmentIds());
         return saved;
     }
 

@@ -9,7 +9,6 @@ import com.shipmentplatform.yourapp.dto.request.SchedulePickupRequest;
 import com.shipmentplatform.yourapp.integration.AddressGateway;
 import com.shipmentplatform.yourapp.integration.CarrierPickupRuleGateway;
 import com.shipmentplatform.yourapp.integration.ShipmentGateway;
-import com.shipmentplatform.yourapp.integration.ShipmentInfo;
 import com.shipmentplatform.yourapp.integration.StubIntegrationGateways;
 import com.shipmentplatform.yourapp.model.Pickup;
 import com.shipmentplatform.yourapp.model.PickupAuditLog;
@@ -23,6 +22,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -73,9 +73,9 @@ class PickupCommandPatternTest {
     void schedulePickupCommand_shouldPersistPickupAndAuditLog() {
         when(sequenceGeneratorService.generateSequence(Pickup.SEQUENCE_NAME)).thenReturn(301L);
         when(sequenceGeneratorService.generateSequence(PickupAuditLog.SEQUENCE_NAME)).thenReturn(1L);
-        when(shipmentGateway.getShipmentsByIds(List.of(5001L, 5002L))).thenReturn(List.of(
-                ShipmentInfo.builder().shipmentId(5001L).carrierCode("DHL_SIM").totalWeightKg(6.0).build(),
-                ShipmentInfo.builder().shipmentId(5002L).carrierCode("DHL_SIM").totalWeightKg(6.4).build()
+        when(shipmentGateway.findAllByIds(List.of(5001L, 5002L))).thenReturn(List.of(
+                new ShipmentGateway.ShipmentDetails(5001L, null, null, "DHL_SIM", null, null, null, false, List.of(), null, new BigDecimal("6.0")),
+                new ShipmentGateway.ShipmentDetails(5002L, null, null, "DHL_SIM", null, null, null, false, List.of(), null, new BigDecimal("6.4"))
         ));
         when(pickupRepository.save(any(Pickup.class))).thenAnswer(inv -> inv.getArgument(0));
         when(auditLogRepository.save(any(PickupAuditLog.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -106,8 +106,8 @@ class PickupCommandPatternTest {
 
     @Test
     void schedulePickupCommand_shouldFailWhenBatchWeightExceedsCarrierCapacity() {
-        when(shipmentGateway.getShipmentsByIds(List.of(5001L))).thenReturn(List.of(
-                ShipmentInfo.builder().shipmentId(5001L).carrierCode("ARAMEX_SIM").totalWeightKg(300.0).build()
+        when(shipmentGateway.findAllByIds(List.of(5001L))).thenReturn(List.of(
+                new ShipmentGateway.ShipmentDetails(5001L, null, null, "ARAMEX_SIM", null, null, null, false, List.of(), null, new BigDecimal("300.0"))
         ));
 
         SchedulePickupRequest request = SchedulePickupRequest.builder()
@@ -203,7 +203,7 @@ class PickupCommandPatternTest {
         );
 
         assertThat(cancelled.getStatus()).isEqualTo(PickupStatus.CANCELLED);
-        verify(shipmentGateway).releaseFromPickup(List.of(5001L));
+        verify(shipmentGateway).releasePickupScheduled(List.of(5001L));
 
         assertThatThrownBy(() -> invoker.invoke(
                 new CancelPickupCommand(receiver, cancelled, new CancelPickupRequest("Duplicate")),
