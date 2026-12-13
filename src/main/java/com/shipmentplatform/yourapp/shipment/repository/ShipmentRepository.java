@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -23,4 +24,17 @@ public interface ShipmentRepository extends MongoRepository<Shipment, Long> {
     Page<Shipment> findByCarrierCode(String carrierCode, Pageable pageable);
 
     Page<Shipment> findByStatusAndCarrierCode(ShipmentStatus status, String carrierCode, Pageable pageable);
+
+    List<Shipment> findByCreatedAtBetween(Instant from, Instant to);
+
+    List<Shipment> findByCreatedAtBetweenAndCarrierCode(Instant from, Instant to, String carrierCode);
+
+    List<Shipment> findByCreatedByAndCreatedAtBetween(String createdBy, Instant from, Instant to);
+
+    List<Shipment> findByCreatedByAndCreatedAtBetweenAndCarrierCode(
+            String createdBy,
+            Instant from,
+            Instant to,
+            String carrierCode
+    );
 }

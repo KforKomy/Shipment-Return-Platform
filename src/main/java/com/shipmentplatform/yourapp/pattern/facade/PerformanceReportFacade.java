@@ -5,10 +5,10 @@ import com.shipmentplatform.yourapp.dto.response.PerformanceReportResponse.Carri
 import com.shipmentplatform.yourapp.dto.response.PerformanceReportResponse.PeriodSummary;
 import com.shipmentplatform.yourapp.exception.BadRequestException;
 import com.shipmentplatform.yourapp.model.Role;
-import com.shipmentplatform.yourapp.model.Shipment;
-import com.shipmentplatform.yourapp.model.ShipmentStatus;
-import com.shipmentplatform.yourapp.repository.ShipmentRepository;
 import com.shipmentplatform.yourapp.security.AuthenticatedUser;
+import com.shipmentplatform.yourapp.shipment.model.Shipment;
+import com.shipmentplatform.yourapp.shipment.model.ShipmentStatus;
+import com.shipmentplatform.yourapp.shipment.repository.ShipmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -71,9 +71,9 @@ public class PerformanceReportFacade {
         }
 
         return normalizedCarrier != null
-                ? shipmentRepository.findByUserIdAndCreatedAtBetweenAndCarrierCode(
-                        currentUser.userId(), fromInstant, toInstant, normalizedCarrier)
-                : shipmentRepository.findByUserIdAndCreatedAtBetween(currentUser.userId(), fromInstant, toInstant);
+                ? shipmentRepository.findByCreatedByAndCreatedAtBetweenAndCarrierCode(
+                        currentUser.email(), fromInstant, toInstant, normalizedCarrier)
+                : shipmentRepository.findByCreatedByAndCreatedAtBetween(currentUser.email(), fromInstant, toInstant);
     }
 
     private PerformanceReportResponse aggregateReport(
@@ -87,12 +87,14 @@ public class PerformanceReportFacade {
                 ? BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP)
                 : totalSpend.divide(BigDecimal.valueOf(totalShipments), 2, RoundingMode.HALF_UP);
 
-        long onTimeCount = shipments.stream().filter(Shipment::isDeliveredOnTime).count();
+        long onTimeCount = shipments.stream()
+                .filter(s -> s.getStatus() == ShipmentStatus.DELIVERED)
+                .count();
         long exceptionCount = shipments.stream()
                 .filter(s -> s.getStatus() == ShipmentStatus.EXCEPTION)
                 .count();
         long returnedCount = shipments.stream()
-                .filter(s -> s.isReturned() || s.getStatus() == ShipmentStatus.RETURNED)
+                .filter(s -> s.getStatus() == ShipmentStatus.RETURNED)
                 .count();
 
         List<CarrierBreakdownItem> breakdown = formatCarrierBreakdown(shipments);
@@ -120,8 +122,12 @@ public class PerformanceReportFacade {
                     List<Shipment> carrierShipments = entry.getValue();
                     long count = carrierShipments.size();
                     BigDecimal spend = sumCosts(carrierShipments);
-                    long onTime = carrierShipments.stream().filter(Shipment::isDeliveredOnTime).count();
-                    long claims = carrierShipments.stream().filter(Shipment::isHasClaim).count();
+                    long onTime = carrierShipments.stream()
+                            .filter(s -> s.getStatus() == ShipmentStatus.DELIVERED)
+                            .count();
+                    long claims = carrierShipments.stream()
+                            .filter(s -> s.getStatus() == ShipmentStatus.EXCEPTION)
+                            .count();
                     return new CarrierBreakdownItem(
                             entry.getKey(),
                             count,
