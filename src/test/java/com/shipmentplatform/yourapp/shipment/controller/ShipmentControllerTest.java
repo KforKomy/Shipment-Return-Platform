@@ -3,6 +3,8 @@ package com.shipmentplatform.yourapp.shipment.controller;
 import com.shipmentplatform.yourapp.common.PagedResponse;
 import com.shipmentplatform.yourapp.common.exception.BadRequestException;
 import com.shipmentplatform.yourapp.common.exception.ResourceNotFoundException;
+import com.shipmentplatform.yourapp.security.AuthRateLimitFilter;
+import com.shipmentplatform.yourapp.security.JwtService;
 import com.shipmentplatform.yourapp.shipment.dto.ConsolidateShipmentResponse;
 import com.shipmentplatform.yourapp.shipment.dto.CreateShipmentResponse;
 import com.shipmentplatform.yourapp.shipment.dto.ShipmentDetailResponse;
@@ -12,6 +14,7 @@ import com.shipmentplatform.yourapp.shipment.model.ShipmentStatus;
 import com.shipmentplatform.yourapp.shipment.service.ShipmentService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -30,6 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(ShipmentController.class)
+@AutoConfigureMockMvc(addFilters = false)
 class ShipmentControllerTest {
 
     @Autowired
@@ -37,6 +41,12 @@ class ShipmentControllerTest {
 
     @MockitoBean
     private ShipmentService shipmentService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private AuthRateLimitFilter authRateLimitFilter;
 
     @Test
     void createShipmentReturns201() throws Exception {

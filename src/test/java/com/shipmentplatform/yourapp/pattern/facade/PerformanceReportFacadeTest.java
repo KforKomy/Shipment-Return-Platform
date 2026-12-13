@@ -3,10 +3,10 @@ package com.shipmentplatform.yourapp.pattern.facade;
 import com.shipmentplatform.yourapp.dto.response.PerformanceReportResponse;
 import com.shipmentplatform.yourapp.exception.BadRequestException;
 import com.shipmentplatform.yourapp.model.Role;
-import com.shipmentplatform.yourapp.model.Shipment;
-import com.shipmentplatform.yourapp.model.ShipmentStatus;
-import com.shipmentplatform.yourapp.repository.ShipmentRepository;
 import com.shipmentplatform.yourapp.security.AuthenticatedUser;
+import com.shipmentplatform.yourapp.shipment.model.Shipment;
+import com.shipmentplatform.yourapp.shipment.model.ShipmentStatus;
+import com.shipmentplatform.yourapp.shipment.repository.ShipmentRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -39,14 +39,14 @@ class PerformanceReportFacadeTest {
     void generatePerformanceReport_aggregatesMetricsAndCarrierBreakdown() {
         List<Shipment> shipments = List.of(
                 Shipment.builder().carrierCode("DHL_SIM").totalCost(new BigDecimal("30.00"))
-                        .status(ShipmentStatus.DELIVERED).deliveredOnTime(true).build(),
+                        .status(ShipmentStatus.DELIVERED).build(),
                 Shipment.builder().carrierCode("DHL_SIM").totalCost(new BigDecimal("20.00"))
-                        .status(ShipmentStatus.EXCEPTION).deliveredOnTime(false).hasClaim(true).build(),
+                        .status(ShipmentStatus.EXCEPTION).build(),
                 Shipment.builder().carrierCode("ARAMEX_SIM").totalCost(new BigDecimal("10.00"))
-                        .status(ShipmentStatus.RETURNED).deliveredOnTime(false).returned(true).build()
+                        .status(ShipmentStatus.RETURNED).build()
         );
 
-        when(shipmentRepository.findByUserIdAndCreatedAtBetween(eq("m1"), any(), any()))
+        when(shipmentRepository.findByCreatedByAndCreatedAtBetween(eq("m@store.com"), any(), any()))
                 .thenReturn(shipments);
 
         PerformanceReportResponse report = facade.generatePerformanceReport(
