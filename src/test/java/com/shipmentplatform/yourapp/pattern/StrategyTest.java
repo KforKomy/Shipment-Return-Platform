@@ -1,6 +1,6 @@
 package com.shipmentplatform.yourapp.pattern;
 
-import com.shipmentplatform.yourapp.model.CarrierService;
+import com.shipmentplatform.yourapp.carrier.model.CarrierService;
 import com.shipmentplatform.yourapp.pattern.strategy.*;
 import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;

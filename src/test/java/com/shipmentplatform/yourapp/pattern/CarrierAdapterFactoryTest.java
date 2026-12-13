@@ -1,7 +1,7 @@
 package com.shipmentplatform.yourapp.pattern;
 
-import com.shipmentplatform.yourapp.exception.CarrierNotFoundException;
-import com.shipmentplatform.yourapp.model.Address;
+import com.shipmentplatform.yourapp.carrier.exception.CarrierNotFoundException;
+import com.shipmentplatform.yourapp.address.model.Address;
 import com.shipmentplatform.yourapp.pattern.factory.*;
 import com.shipmentplatform.yourapp.pattern.strategy.*;
 import org.junit.jupiter.api.Test;

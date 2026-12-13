@@ -1,10 +1,10 @@
 package com.shipmentplatform.yourapp.pattern.facade;
 
-import com.shipmentplatform.yourapp.dto.response.PerformanceReportResponse;
-import com.shipmentplatform.yourapp.dto.response.PerformanceReportResponse.CarrierBreakdownItem;
-import com.shipmentplatform.yourapp.dto.response.PerformanceReportResponse.PeriodSummary;
-import com.shipmentplatform.yourapp.exception.BadRequestException;
-import com.shipmentplatform.yourapp.model.Role;
+import com.shipmentplatform.yourapp.report.dto.PerformanceReportResponse;
+import com.shipmentplatform.yourapp.report.dto.PerformanceReportResponse.CarrierBreakdownItem;
+import com.shipmentplatform.yourapp.report.dto.PerformanceReportResponse.PeriodSummary;
+import com.shipmentplatform.yourapp.common.web.BadRequestException;
+import com.shipmentplatform.yourapp.auth.model.Role;
 import com.shipmentplatform.yourapp.security.AuthenticatedUser;
 import com.shipmentplatform.yourapp.shipment.model.Shipment;
 import com.shipmentplatform.yourapp.shipment.model.ShipmentStatus;

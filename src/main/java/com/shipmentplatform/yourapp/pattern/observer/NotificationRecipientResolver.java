@@ -1,7 +1,7 @@
 package com.shipmentplatform.yourapp.pattern.observer;
 
-import com.shipmentplatform.yourapp.model.User;
-import com.shipmentplatform.yourapp.repository.UserRepository;
+import com.shipmentplatform.yourapp.auth.model.User;
+import com.shipmentplatform.yourapp.auth.repository.UserRepository;
 import com.shipmentplatform.yourapp.shipment.model.Shipment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

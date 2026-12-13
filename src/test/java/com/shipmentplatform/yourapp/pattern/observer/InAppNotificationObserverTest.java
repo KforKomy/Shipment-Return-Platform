@@ -1,10 +1,10 @@
 package com.shipmentplatform.yourapp.pattern.observer;
 
-import com.shipmentplatform.yourapp.model.Notification;
-import com.shipmentplatform.yourapp.model.Role;
-import com.shipmentplatform.yourapp.model.User;
-import com.shipmentplatform.yourapp.repository.NotificationRepository;
-import com.shipmentplatform.yourapp.repository.UserRepository;
+import com.shipmentplatform.yourapp.notification.model.Notification;
+import com.shipmentplatform.yourapp.auth.model.Role;
+import com.shipmentplatform.yourapp.auth.model.User;
+import com.shipmentplatform.yourapp.notification.repository.NotificationRepository;
+import com.shipmentplatform.yourapp.auth.repository.UserRepository;
 import com.shipmentplatform.yourapp.shipment.model.Shipment;
 import com.shipmentplatform.yourapp.shipment.model.ShipmentStatus;
 import org.junit.jupiter.api.BeforeEach;

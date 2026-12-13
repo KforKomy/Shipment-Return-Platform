@@ -1,9 +1,9 @@
 package com.shipmentplatform.yourapp.security;
 
-import com.shipmentplatform.yourapp.config.AppProperties;
-import com.shipmentplatform.yourapp.exception.UnauthorizedException;
-import com.shipmentplatform.yourapp.model.Role;
-import com.shipmentplatform.yourapp.model.User;
+import com.shipmentplatform.yourapp.common.config.AppProperties;
+import com.shipmentplatform.yourapp.common.web.UnauthorizedException;
+import com.shipmentplatform.yourapp.auth.model.Role;
+import com.shipmentplatform.yourapp.auth.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;

@@ -3,6 +3,7 @@ package com.shipmentplatform.yourapp.shipment.service;
 import com.shipmentplatform.yourapp.common.PagedResponse;
 import com.shipmentplatform.yourapp.common.exception.BadRequestException;
 import com.shipmentplatform.yourapp.common.exception.ResourceNotFoundException;
+import com.shipmentplatform.yourapp.security.AuthenticatedUser;
 import com.shipmentplatform.yourapp.pattern.builder.ShipmentBuilder;
 import com.shipmentplatform.yourapp.pattern.builder.ShipmentDirector;
 import com.shipmentplatform.yourapp.pattern.composite.ConsolidatedShipment;
@@ -23,6 +24,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -54,7 +57,7 @@ public class ShipmentService {
         Shipment shipment = shipmentDirector.constructSingleShipment(
                 request.getQuoteId(),
                 null,
-                null,
+                resolveCurrentUserEmail(),
                 request.getSenderAddressId(),
                 request.getRecipientAddressId(),
                 request.getCarrierCode(),
@@ -83,7 +86,7 @@ public class ShipmentService {
         Shipment master = shipmentDirector.constructConsolidatedShipment(
                 request.getBundleName(),
                 null,
-                null,
+                resolveCurrentUserEmail(),
                 request.getSenderAddressId(),
                 request.getDestinationHubAddressId(),
                 request.getCarrierCode(),
@@ -104,6 +107,14 @@ public class ShipmentService {
                 .aggregatedWeightKg(saved.getTotalWeightKg())
                 .discountedBundleCost(saved.getTotalCost())
                 .build();
+    }
+
+    private String resolveCurrentUserEmail() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof AuthenticatedUser user) {
+            return user.email();
+        }
+        return null;
     }
 
     public PagedResponse<ShipmentSummaryResponse> listShipments(

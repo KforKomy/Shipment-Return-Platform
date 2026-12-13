@@ -1,8 +1,8 @@
 package com.shipmentplatform.yourapp.pattern.command;
 
-import com.shipmentplatform.yourapp.dto.request.CancelPickupRequest;
-import com.shipmentplatform.yourapp.model.Pickup;
-import com.shipmentplatform.yourapp.model.enums.PickupStatus;
+import com.shipmentplatform.yourapp.pickup.dto.CancelPickupRequest;
+import com.shipmentplatform.yourapp.pickup.model.Pickup;
+import com.shipmentplatform.yourapp.pickup.model.enums.PickupStatus;
 
 public class CancelPickupCommand implements DispatchCommand {
 

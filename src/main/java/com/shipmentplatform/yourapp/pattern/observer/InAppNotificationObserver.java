@@ -1,8 +1,8 @@
 package com.shipmentplatform.yourapp.pattern.observer;
 
-import com.shipmentplatform.yourapp.model.Notification;
+import com.shipmentplatform.yourapp.notification.model.Notification;
 import com.shipmentplatform.yourapp.pattern.observer.NotificationRecipientResolver.Recipient;
-import com.shipmentplatform.yourapp.repository.NotificationRepository;
+import com.shipmentplatform.yourapp.notification.repository.NotificationRepository;
 import com.shipmentplatform.yourapp.shipment.model.Shipment;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

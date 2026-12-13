@@ -1,6 +1,6 @@
 package com.shipmentplatform.yourapp.pattern.command;
 
-import com.shipmentplatform.yourapp.model.Pickup;
+import com.shipmentplatform.yourapp.pickup.model.Pickup;
 
 public interface DispatchCommand {
 

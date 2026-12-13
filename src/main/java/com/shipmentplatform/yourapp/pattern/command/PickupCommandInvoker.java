@@ -3,9 +3,9 @@ package com.shipmentplatform.yourapp.pattern.command;
 
 import com.shipmentplatform.yourapp.common.exception.ConflictException;
 import com.shipmentplatform.yourapp.common.sequence.SequenceGeneratorService;
-import com.shipmentplatform.yourapp.model.Pickup;
-import com.shipmentplatform.yourapp.model.PickupAuditLog;
-import com.shipmentplatform.yourapp.repository.PickupAuditLogRepository;
+import com.shipmentplatform.yourapp.pickup.model.Pickup;
+import com.shipmentplatform.yourapp.pickup.model.PickupAuditLog;
+import com.shipmentplatform.yourapp.pickup.repository.PickupAuditLogRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

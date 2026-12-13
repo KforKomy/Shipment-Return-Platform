@@ -1,8 +1,8 @@
 package com.shipmentplatform.yourapp.pattern.chain;
 
 import com.shipmentplatform.yourapp.common.exception.BusinessRuleException;
-import com.shipmentplatform.yourapp.integration.ShipmentInfo;
-import com.shipmentplatform.yourapp.model.enums.ClaimType;
+import com.shipmentplatform.yourapp.shipment.integration.ShipmentInfo;
+import com.shipmentplatform.yourapp.returns.model.enums.ClaimType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

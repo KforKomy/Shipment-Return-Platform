@@ -1,6 +1,6 @@
 package com.shipmentplatform.yourapp.security;
 
-import com.shipmentplatform.yourapp.dto.response.ApiErrorResponse;
+import com.shipmentplatform.yourapp.common.web.ApiErrorResponse;
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
 import jakarta.servlet.FilterChain;

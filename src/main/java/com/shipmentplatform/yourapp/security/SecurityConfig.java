@@ -1,7 +1,7 @@
 package com.shipmentplatform.yourapp.security;
 
 import tools.jackson.databind.ObjectMapper;
-import com.shipmentplatform.yourapp.dto.response.ApiErrorResponse;
+import com.shipmentplatform.yourapp.common.web.ApiErrorResponse;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;

@@ -1,8 +1,8 @@
 package com.shipmentplatform.yourapp.pattern.command;
 
-import com.shipmentplatform.yourapp.dto.request.ReschedulePickupRequest;
-import com.shipmentplatform.yourapp.model.Pickup;
-import com.shipmentplatform.yourapp.model.enums.PickupStatus;
+import com.shipmentplatform.yourapp.pickup.dto.ReschedulePickupRequest;
+import com.shipmentplatform.yourapp.pickup.model.Pickup;
+import com.shipmentplatform.yourapp.pickup.model.enums.PickupStatus;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

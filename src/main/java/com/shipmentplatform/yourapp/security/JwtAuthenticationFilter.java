@@ -1,6 +1,6 @@
 package com.shipmentplatform.yourapp.security;
 
-import com.shipmentplatform.yourapp.exception.UnauthorizedException;
+import com.shipmentplatform.yourapp.common.web.UnauthorizedException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,7 +1,7 @@
 package com.shipmentplatform.yourapp.pattern.factory;
 
-import com.shipmentplatform.yourapp.model.Address;
-import com.shipmentplatform.yourapp.model.CarrierService;
+import com.shipmentplatform.yourapp.address.model.Address;
+import com.shipmentplatform.yourapp.carrier.model.CarrierService;
 import com.shipmentplatform.yourapp.pattern.strategy.*;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;

@@ -1,7 +1,7 @@
 package com.shipmentplatform.yourapp.pattern.command;
 
-import com.shipmentplatform.yourapp.dto.request.SchedulePickupRequest;
-import com.shipmentplatform.yourapp.model.Pickup;
+import com.shipmentplatform.yourapp.pickup.dto.SchedulePickupRequest;
+import com.shipmentplatform.yourapp.pickup.model.Pickup;
 
 public class SchedulePickupCommand implements DispatchCommand {
 

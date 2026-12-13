@@ -1,6 +1,6 @@
 package com.shipmentplatform.yourapp.pattern.factory;
 
-import com.shipmentplatform.yourapp.exception.CarrierNotFoundException;
+import com.shipmentplatform.yourapp.carrier.exception.CarrierNotFoundException;
 import org.springframework.stereotype.Component;
 import java.util.*;
 import java.util.function.Function;

@@ -1,6 +1,6 @@
 package com.shipmentplatform.yourapp.security;
 
-import com.shipmentplatform.yourapp.model.Role;
+import com.shipmentplatform.yourapp.auth.model.Role;
 
 public record AuthenticatedUser(
         String userId,
