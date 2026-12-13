@@ -1,6 +1,5 @@
 package com.shipmentplatform.yourapp.common.web;
 
-import com.shipmentplatform.yourapp.common.web.ApiErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
